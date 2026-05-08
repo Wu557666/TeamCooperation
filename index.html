@@ -5,28 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>风力波浪复合发电平台</title>
     <style>
-        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        /* 卡片样式（与之前一致，简洁） */
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a14;
+        }
+        /* ========== 主面板 ========== */
         .card {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 90%;
-            max-width: 500px;
-            background: rgba(25, 28, 35, 0.95);
+            max-width: 620px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: rgba(25, 28, 35, 0.92);
             backdrop-filter: blur(16px);
             border-radius: 32px;
             padding: 28px 24px 32px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
             z-index: 300;
             color: #f0f3f8;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             text-align: center;
+            transition: opacity 0.3s ease;
         }
-        .card h2 { margin-top: 0; margin-bottom: 20px; font-size: 1.8rem; background: linear-gradient(135deg, #fff, #aad0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .welcome-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
-        .welcome-buttons button, .back-btn {
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #fff, #aad0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .welcome-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .welcome-buttons button,
+        .back-btn {
             background: rgba(58, 110, 165, 0.9);
             border: none;
             color: white;
@@ -36,22 +59,108 @@
             font-weight: bold;
             cursor: pointer;
             transition: 0.2s;
-            border: 1px solid rgba(255,255,255,0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
-        .welcome-buttons button:hover, .back-btn:hover { background: #ffaa00; color: #1e1e1e; transform: scale(1.02); }
-        .back-btn { background: rgba(0,0,0,0.6); margin-top: 12px; padding: 8px 20px; }
+        .welcome-buttons button:hover,
+        .back-btn:hover {
+            background: #ffaa00;
+            color: #1e1e1e;
+            transform: scale(1.02);
+        }
+        .back-btn {
+            background: rgba(0, 0, 0, 0.6);
+            margin-top: 12px;
+            padding: 8px 20px;
+        }
+
+        /* ========== 文本样式容器 ========== */
+        .text-content {
+            text-align: left;
+            padding: 0 10px;
+            line-height: 1.7;
+        }
+        .text-content ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        .text-content li {
+            margin: 6px 0;
+        }
+
+        /* ========== 产品介绍图文网格 ========== */
+        .product-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 18px;
+            text-align: center;
+            margin-top: 8px;
+        }
+        @media (max-width: 600px) {
+            .product-gallery {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+        .product-item {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 14px 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .product-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 170, 0, 0.5);
+        }
+        .product-item img {
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            margin-bottom: 10px;
+            background: #1a1d24;
+            transition: transform 0.25s;
+        }
+        .product-item:hover img {
+            transform: scale(1.03);
+        }
+        .product-item .label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ffcc66;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .product-item .desc {
+            font-size: 0.8rem;
+            color: #c0c8d8;
+            line-height: 1.5;
+            max-width: 200px;
+        }
+
+        /* ========== 模型切换面板 ========== */
         #model-panel {
             position: absolute;
             top: 20px;
             right: 20px;
-            background: rgba(30,30,40,0.85);
+            background: rgba(30, 30, 40, 0.85);
             backdrop-filter: blur(12px);
-            padding: 12px 20px;
-            border-radius: 60px;
+            padding: 15px 20px;
+            border-radius: 40px;
             z-index: 150;
             display: flex;
-            gap: 12px;
-            border: 1px solid #555;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border: 1px solid #444;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
         .model-btn {
             background: #3a6ea5;
@@ -62,52 +171,139 @@
             font-size: 14px;
             cursor: pointer;
             font-weight: bold;
+            transition: background 0.2s, transform 0.15s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
-        .model-btn.active { background: #ffaa00; color: #1e1e1e; }
+        .model-btn:hover {
+            background: #2c4f7a;
+            transform: scale(1.03);
+        }
+        .model-btn.active {
+            background: #ffaa00;
+            color: #1e1e1e;
+        }
+
+        /* ========== 缩放滑块 ========== */
         #slider-container {
             position: absolute;
             bottom: 30px;
             left: 20px;
-            background: rgba(30,30,40,0.85);
+            background: rgba(30, 30, 40, 0.85);
             backdrop-filter: blur(12px);
-            padding: 12px 24px;
+            padding: 15px 25px;
             border-radius: 48px;
             display: flex;
             align-items: center;
             gap: 18px;
             z-index: 150;
             color: white;
+            border: 1px solid #444;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
-        #scale-slider { width: 220px; accent-color: #ffaa00; }
-        #scale-value { font-weight: bold; color: #ffaa00; min-width: 50px; background: #00000066; padding: 4px 8px; border-radius: 30px; }
+        #slider-container label {
+            font-size: 14px;
+            color: #ddd;
+            white-space: nowrap;
+        }
+        #scale-slider {
+            width: 250px;
+            accent-color: #ffaa00;
+            cursor: pointer;
+        }
+        #scale-value {
+            font-weight: bold;
+            color: #ffaa00;
+            min-width: 50px;
+            text-align: right;
+            background: #00000066;
+            padding: 4px 10px;
+            border-radius: 30px;
+        }
+
+        /* ========== 操作提示 ========== */
         .hint {
             position: absolute;
             bottom: 20px;
             right: 20px;
-            color: rgba(255,255,255,0.7);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 12px;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             padding: 6px 14px;
             border-radius: 40px;
             pointer-events: none;
             z-index: 100;
+            backdrop-filter: blur(4px);
         }
-        .hidden { display: none !important; }
+
+        /* ========== 加载信息 ========== */
         #info {
             position: absolute;
             top: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(0,0,0,0.7);
+            background: rgba(0, 0, 0, 0.7);
             color: #0ff;
-            padding: 6px 16px;
+            padding: 8px 16px;
             border-radius: 20px;
             z-index: 300;
             font-size: 14px;
             font-family: monospace;
             pointer-events: none;
             white-space: nowrap;
+            backdrop-filter: blur(4px);
+            border: 1px solid #00ffff33;
         }
+
+        /* ========== 返回主页按钮 ========== */
+        #back-from-global {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #ffaa55;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 200;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.15s;
+        }
+        #back-from-global:hover {
+            background: #ffaa00;
+            color: #1e1e1e;
+            transform: scale(1.03);
+        }
+
+        /* ========== 下载面板 ========== */
+        .download-links {
+            position: fixed;
+            bottom: 18px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 15px;
+            border-radius: 40px;
+            font-size: 11px;
+            display: flex;
+            gap: 12px;
+            z-index: 180;
+            backdrop-filter: blur(4px);
+        }
+        .download-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .download-links a:hover {
+            color: #ffaa00;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========== 弹窗样式 ========== */
         .modal {
             display: none;
             position: fixed;
@@ -116,7 +312,7 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0,0,0,0.8);
+            background-color: rgba(0, 0, 0, 0.8);
             justify-content: center;
             align-items: center;
         }
@@ -127,101 +323,43 @@
             width: 380px;
             max-width: 85vw;
             position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
-        .close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; }
-        .modal-title { color: #2c3e50; margin-top: 0; }
-        #back-from-global {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background: rgba(0,0,0,0.6);
-            border: 1px solid #ffaa55;
-            color: white;
-            padding: 6px 18px;
-            border-radius: 40px;
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
             cursor: pointer;
-            z-index: 200;
+            color: #555;
+            transition: color 0.2s;
         }
-        .download-links {
-            position: fixed;
-            bottom: 18px;
-            left: 20px;
-            background: rgba(0,0,0,0.5);
-            padding: 6px 15px;
-            border-radius: 40px;
-            font-size: 11px;
-            display: flex;
-            gap: 12px;
-            z-index: 180;
+        .close:hover {
+            color: #e74c3c;
         }
-        .download-links a { color: #ccc; text-decoration: none; }
-
-        /* 模型切换面板 */
-        #model-panel {
-            position: absolute; top: 20px; right: 20px;
-            background: rgba(30,30,30,0.85);
-            backdrop-filter: blur(8px);
-            padding: 15px 20px;
-            border-radius: 40px;
-            border: 1px solid #444;
-            z-index: 150;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        .modal-title {
+            color: #2c3e50;
+            margin-top: 0;
         }
-        .model-btn {
+        .modal-text {
+            color: #444;
+            line-height: 1.6;
+        }
+        .modal-close-btn {
             background: #3a6ea5;
             border: none;
             color: white;
-            padding: 8px 20px;
+            padding: 10px 24px;
             border-radius: 30px;
-            font-size: 14px;
             cursor: pointer;
-            transition: background 0.2s;
+            font-size: 14px;
             font-weight: bold;
-            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 10px;
+            transition: background 0.2s;
         }
-        .model-btn:hover { background: #2c4f7a; }
-        .model-btn.active {
+        .modal-close-btn:hover {
             background: #ffaa00;
             color: #1e1e1e;
-        }
-
-        /* 缩放滑块 */
-        #slider-container {
-            position: absolute; bottom: 30px; left: 20px;
-            background: rgba(30,30,30,0.8); color: white;
-            padding: 15px 25px; border-radius: 40px;
-            backdrop-filter: blur(8px); border: 1px solid #444;
-            z-index: 150; display: flex; align-items: center; gap: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        #slider-container label { font-size: 14px; color: #ddd; }
-        #scale-slider { width: 250px; cursor: pointer; }
-        #scale-value { font-weight: bold; color: #ffaa00; min-width: 50px; text-align: right; }
-
-        .hint {
-            position: absolute; bottom: 20px; right: 20px;
-            color: rgba(255,255,255,0.6); font-size: 13px; z-index: 100;
-            background: rgba(0,0,0,0.3); padding: 4px 12px; border-radius: 20px;
-            backdrop-filter: blur(4px); pointer-events: none;
-        }
-        .hidden { display: none !important; }
-
-        /* 加载信息 */
-        #info {
-            position: absolute; top: 20px; left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.7);
-            color: #0ff;
-            padding: 8px 16px;
-            border-radius: 20px;
-            z-index: 300;
-            font-size: 14px;
-            backdrop-filter: blur(4px);
-            border: 1px solid #00ffff33;
         }
     </style>
 </head>
@@ -229,64 +367,112 @@
     <!-- 加载信息 -->
     <div id="info">⏳ 准备就绪</div>
 
-    <!-- 欢迎卡片 -->
+    <!-- ==================== 欢迎卡片 ==================== -->
     <div id="welcome-card" class="card">
         <h2>✨ 欢迎使用模型展示</h2>
         <div class="welcome-buttons">
             <button id="btn-model">📦 3D模型</button>
+            <button id="btn-product">📋 产品介绍</button>
             <button id="btn-reason">❓ 设计溯源</button>
             <button id="btn-team">👥 团队成员</button>
         </div>
-       <p style="font-size:0.8rem; margin-top:20px;">点击探索我们的项目</p>
+        <p style="font-size:0.8rem; margin-top:20px; opacity:0.7;">点击探索我们的项目</p>
     </div>
 
-    <!-- 原因卡片（可自定义内容） -->
-    <div id="reason-card" class="card hidden">
-        <h2>❓ 原因说明</h2>
+    <!-- ==================== 产品介绍 ==================== -->
+    <div id="product-card" class="card hidden">
+        <h2>📋 产品介绍</h2>
         <div class="text-content">
+            <p style="text-align:center; margin-bottom:6px; color:#aad0ff;">
+                <strong>风力波浪复合发电平台</strong> —— 集风能、波浪能与海洋平台于一体
+            </p>
+            <div class="product-gallery">
+                <div class="product-item">
+                    <img src="entirety.png" alt="整体外观" loading="lazy"
+                    onerror="this.style.background='#2a2d35'; this.style.minHeight='120px'; this.alt='图片未找到: entirety.png';">
+                    <div class="label">🏗️ 整体外观</div>
+                    <div class="desc">风力波浪复合发电平台全貌，融合风机阵列与波浪能转换装置</div>
+                </div>
+                <div class="product-item">
+                    <img src="draughtfan.png" alt="风机叶片" loading="lazy"
+                    onerror="this.style.background='#2a2d35'; this.style.minHeight='120px'; this.alt='图片未找到: draughtfan.png';">
+                    <div class="label">🌀 风机叶片</div>
+                    <div class="desc">高效三叶片风力发电机，专为海上强风环境优化气动设计</div>
+                </div>
+                <div class="product-item">
+                    <img src="platform.png" alt="平台结构" loading="lazy"
+                    onerror="this.style.background='#2a2d35'; this.style.minHeight='120px'; this.alt='图片未找到: platform.png';">
+                    <div class="label">⚓ 平台结构</div>
+                    <div class="desc">坚固的海洋平台基础，采用耐腐蚀钢材，可抵御恶劣海况</div>
+                </div>
+                <div class="product-item">
+                    <img src="electricalmechine.png" alt="发电装置" loading="lazy"
+                    onerror="this.style.background='#2a2d35'; this.style.minHeight='120px'; this.alt='图片未找到: electricalmechine.png';">
+                    <div class="label">⚡ 发电装置</div>
+                    <div class="desc">双极轴转子，发电效率大幅提升</div>
+                </div>
+                <div class="product-item">
+                    <img src="wavemechine.png" alt="波浪发电装置" loading="lazy"
+                    onerror="this.style.background='#2a2d35'; this.style.minHeight='120px'; this.alt='图片未找到: wavemechine.png';">
+                    <div class="label">🌊 波浪发电装置</div>
+                    <div class="desc">利用海水起伏驱动液压系统，将波浪动能转化为稳定电能</div>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:16px; font-size:0.85rem; color:#bcc8e0;">
+                图片展示了平台的<strong>整体外观、风机叶片、平台结构、发电装置</strong>与<strong>波浪发电装置</strong>，
+                直观呈现复合发电系统的核心组成。
+            </p>
+        </div>
+        <button class="back-btn" id="back-from-product">← 返回主页</button>
+    </div>
 
-                <li>清洁能源可视化，助力碳中和科普</li>
-                <li>融合风力、水力、海洋平台三大场景</li>
-                <li>3</li>
-
+    <!-- ==================== 设计溯源 ==================== -->
+    <div id="reason-card" class="card hidden">
+        <h2>❓ 设计溯源</h2>
+        <div class="text-content">
+            <ul>
+                <li><strong>清洁能源可视化</strong>，助力碳中和科普</li>
+                <li>融合<strong>风力、水力、海洋平台</strong>三大场景</li>
+                <li>基于真实工程参数构建三维数字模型</li>
+                <li>支持交互式旋转、缩放，便于多角度观察</li>
             </ul>
-
         </div>
         <button class="back-btn" id="back-from-reason">← 返回主页</button>
     </div>
 
-    <!-- 团队成员卡片（可自定义内容） -->
+    <!-- ==================== 团队成员==================== -->
     <div id="team-card" class="card hidden">
         <h2>👥 团队成员</h2>
-        <div class="text-content">
-            <p><strong>it</strong></p>
-            <p><strong>just</strong></p>
-            <p><strong>a</strong></p>
-            <p><strong>test</strong></p>
-            <p><strong>to</strong></p>
-            <p><strong>show</strong></p>
-            <p><strong>our</strong></p>
-            <p><strong>program</strong></p>
-            <p><strong>网</strong></p>
-            <p><strong>页</strong></p>
-            <a>共位</a>
+        <div class="text-content" style="text-align:center;">
+            <p><strong>导师：</strong>傅</p>
+            <p><strong>负责：</strong>黄</p>
+            <p><strong>结构设计：</strong>闵</p>
+            <p><strong>电气工程：</strong>连</p>
+            <p><strong>仿真分析：</strong>刘</p>
+            <p><strong>位置：</strong>陈，陈，陈，陈</p>
+            <p><strong>网页开发：</strong>吴</p>
+            <p style="margin-top:15px; font-style:italic; opacity:0.7;">—— 共同努力，推动清洁能源发展 ——</p>
         </div>
         <button class="back-btn" id="back-from-team">← 返回主页</button>
     </div>
 
-    <!-- 模型切换面板（点击“模型”后显示） -->
+    <!-- ==================== 模型切换面板 ==================== -->
     <div id="model-panel" class="hidden">
         <button class="model-btn" data-model="wind.glb">风力发电</button>
         <button class="model-btn" data-model="platform.glb">平台</button>
-        <button class="model-btn" data-model="water.glb">水利发电(单个)</button>
-        <!-- 你可以根据需要增加更多按钮，并创建对应的GLB文件 -->
+        <button class="model-btn" data-model="water.glb">水力发电(单个)</button>
     </div>
-   <div class="download-links">
+
+    <!-- 下载链接 -->
+    <div class="download-links" id="download-links">
         <a href="wind.glb" download>📥 风力模型下载</a>
         <a href="platform.glb" download>📥 平台模型下载</a>
         <a href="water.glb" download>📥 波浪模型下载</a>
     </div>
-    <button class="back-btn" id="back-from-global">← 返回主页</button>
+
+    <!-- 返回主页按钮（模型视图时可见） -->
+    <button class="back-btn hidden" id="back-from-global">← 返回主页</button>
+
     <!-- 缩放滑块 -->
     <div id="slider-container" class="hidden">
         <label for="scale-slider">缩放倍数:</label>
@@ -294,8 +480,20 @@
         <span id="scale-value">200</span>
     </div>
 
+    <!-- 操作提示 -->
     <div class="hint">🖱️ 左键拖动旋转 | 滚轮缩放 | 右键拖动模型</div>
 
+    <!-- 弹窗 -->
+    <div id="safeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="safeModalClose">&times;</span>
+            <h3 class="modal-title" id="safeModalTitle"></h3>
+            <p class="modal-text" id="safeModalText"></p>
+            <button class="modal-close-btn" id="safeModalBtn">关闭</button>
+        </div>
+    </div>
+
+    <!-- Three.js Import Map -->
     <script type="importmap">
         {
             "imports": {
@@ -305,29 +503,42 @@
         }
     </script>
 
+    <!-- 导入Tree.js脚本模块 -->
     <script type="module">
         import * as THREE from 'three';
-        import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-        import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-        // --- 初始化场景、相机、渲染器 ---
+        // --- 初始化场景、相机、渲染器（透明背景，让星空可见）---
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x111122); // 深色背景
+        // 透明背景
+        scene.background = null;
 
         const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100000);
         camera.position.set(10, 10, 20);
 
-        const renderer = new THREE.WebGLRenderer({antialias: true});
+        // 开启透明支持
+        const renderer = new THREE.WebGLRenderer({ 
+            antialias: true,
+            alpha: true 
+        });
         renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 0); // 完全透明
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        
+        // 让Three.js画布位于星空之上，但交互正常
+        renderer.domElement.style.position = 'absolute';
+        renderer.domElement.style.top = '0';
+        renderer.domElement.style.left = '0';
+        renderer.domElement.style.zIndex = '10';
         document.body.appendChild(renderer.domElement);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.target.set(0, 0, 0);
 
-        // --- 灯光（充分照亮）---
+        // --- 灯光 ---
         const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
         scene.add(ambientLight);
 
@@ -349,47 +560,41 @@
         backLight.position.set(-5, 0, 5);
         scene.add(backLight);
 
-        const gridHelper = new THREE.GridHelper(30, 20, 0x88aaff, 0x335588);
-        gridHelper.position.y = -2.2;
-        gridHelper.material.transparent = true;
-        gridHelper.material.opacity = 0.35;
-        scene.add(gridHelper);
-
-        // 简单的地面反射平面 (透明)
+        // --- 半透明地面（正式可去除）---
         const groundPlane = new THREE.Mesh(
             new THREE.PlaneGeometry(25, 25),
-            new THREE.MeshStandardMaterial({ color: 0x112233, roughness: 0.7, metalness: 0.1, transparent: true, opacity: 0.2 })
+            new THREE.MeshStandardMaterial({
+                color: 0x112233,
+                roughness: 0.7,
+                metalness: 0.1,
+                transparent: true,
+                opacity: 0.2
+            })
         );
         groundPlane.rotation.x = -Math.PI / 2;
         groundPlane.position.y = -2.4;
         groundPlane.receiveShadow = true;
         scene.add(groundPlane);
 
-
         // --- 模型管理 ---
         const loader = new GLTFLoader();
         let currentModel = null;
         const modelCache = new Map();
 
-        // 自适应相机函数：根据模型包围盒自动调整相机位置
         function fitCameraToModel(model) {
             const box = new THREE.Box3().setFromObject(model);
             const center = box.getCenter(new THREE.Vector3());
             const size = box.getSize(new THREE.Vector3());
             const diagonal = size.length();
-
             if (diagonal > 0) {
-                // 距离系数设为对角线长度的 2.5 倍，可根据需要调整（越大越远）
                 const distance = diagonal * 2.5;
                 const direction = new THREE.Vector3(1, 1, 1).normalize();
                 camera.position.copy(center.clone().add(direction.multiplyScalar(distance)));
                 controls.target.copy(center);
                 controls.update();
-                console.log('自适应相机: 中心', center, '对角线', diagonal);
             }
         }
 
-        // 加载并显示模型
         function loadModel(path) {
             const infoDiv = document.getElementById('info');
             if (currentModel) scene.remove(currentModel);
@@ -399,6 +604,8 @@
                 scene.add(currentModel);
                 fitCameraToModel(currentModel);
                 infoDiv.textContent = `✅ 已加载 (缓存)`;
+                slider.value = currentModel.scale.x;
+                valueSpan.textContent = currentModel.scale.x;
                 return;
             }
 
@@ -407,8 +614,6 @@
                 path,
                 (gltf) => {
                     const model = gltf.scene;
-
-                    // 材质设置：银白色金属，结构清晰
                     model.traverse((node) => {
                         if (node.isMesh) {
                             node.material = new THREE.MeshStandardMaterial({
@@ -421,18 +626,12 @@
                             node.receiveShadow = true;
                         }
                     });
-
-                    // 设置初始缩放（滑块会覆盖）
-                    model.scale.set(200, 200, 200); // 可根据需要修改，例如毫米单位需设为 0.001
-
+                    model.scale.set(200, 200, 200);
                     modelCache.set(path, model);
                     currentModel = model;
                     scene.add(model);
-
-                    infoDiv.textContent = '✅ 已加载' ;
-                    fitCameraToModel(model); // 自适应相机
-
-                    // 同步滑块值
+                    infoDiv.textContent = '✅ 已加载';
+                    fitCameraToModel(model);
                     slider.value = model.scale.x;
                     valueSpan.textContent = model.scale.x;
                 },
@@ -447,7 +646,7 @@
             );
         }
 
-        // --- 缩放滑块控制 ---
+        // --- 缩放滑块 ---
         const slider = document.getElementById('scale-slider');
         const valueSpan = document.getElementById('scale-value');
         slider.addEventListener('input', (e) => {
@@ -458,22 +657,28 @@
             }
         });
 
-        // --- 卡片切换逻辑 ---
+        // --- 卡片切换逻辑（联动星空显示/隐藏）---
         const welcomeCard = document.getElementById('welcome-card');
+        const productCard = document.getElementById('product-card');
         const reasonCard = document.getElementById('reason-card');
         const teamCard = document.getElementById('team-card');
         const modelPanel = document.getElementById('model-panel');
         const sliderContainer = document.getElementById('slider-container');
+        const downloadLinks = document.getElementById('download-links');
+        const backGlobal = document.getElementById('back-from-global');
 
         const btnModel = document.getElementById('btn-model');
+        const btnProduct = document.getElementById('btn-product');
         const btnReason = document.getElementById('btn-reason');
         const btnTeam = document.getElementById('btn-team');
+        const backProduct = document.getElementById('back-from-product');
         const backReason = document.getElementById('back-from-reason');
         const backTeam = document.getElementById('back-from-team');
-        const backGlobal = document.getElementById('back-from-global');
+        const modelButtons = document.querySelectorAll('.model-btn');
 
         function hideAllCards() {
             welcomeCard.classList.add('hidden');
+            productCard.classList.add('hidden');
             reasonCard.classList.add('hidden');
             teamCard.classList.add('hidden');
         }
@@ -483,16 +688,37 @@
             welcomeCard.classList.remove('hidden');
             modelPanel.classList.add('hidden');
             sliderContainer.classList.add('hidden');
+            downloadLinks.classList.remove('hidden');
+            backGlobal.classList.add('hidden');
+            // 返回主页时，若星空不存在则重新创建
+            if (!window.starfield) {
+                window.starfield = createStarfield();
+            }
         }
 
         function showModel() {
             hideAllCards();
             modelPanel.classList.remove('hidden');
             sliderContainer.classList.remove('hidden');
-            // 如果还没有加载任何模型，默认加载第一个
+            downloadLinks.classList.add('hidden');
+            backGlobal.classList.remove('hidden');
+            // 进入3D模型视图，销毁星空
+            if (window.starfield) {
+                window.starfield.destroy();
+                window.starfield = null;
+            }
             if (!currentModel && modelButtons.length > 0) {
                 modelButtons[0].click();
             }
+        }
+
+        function showProduct() {
+            hideAllCards();
+            productCard.classList.remove('hidden');
+            modelPanel.classList.add('hidden');
+            sliderContainer.classList.add('hidden');
+            downloadLinks.classList.remove('hidden');
+            backGlobal.classList.add('hidden');
         }
 
         function showReason() {
@@ -500,6 +726,8 @@
             reasonCard.classList.remove('hidden');
             modelPanel.classList.add('hidden');
             sliderContainer.classList.add('hidden');
+            downloadLinks.classList.remove('hidden');
+            backGlobal.classList.add('hidden');
         }
 
         function showTeam() {
@@ -507,17 +735,20 @@
             teamCard.classList.remove('hidden');
             modelPanel.classList.add('hidden');
             sliderContainer.classList.add('hidden');
+            downloadLinks.classList.remove('hidden');
+            backGlobal.classList.add('hidden');
         }
 
         btnModel.addEventListener('click', showModel);
+        btnProduct.addEventListener('click', showProduct);
         btnReason.addEventListener('click', showReason);
         btnTeam.addEventListener('click', showTeam);
+        backProduct.addEventListener('click', showWelcome);
         backReason.addEventListener('click', showWelcome);
         backTeam.addEventListener('click', showWelcome);
         backGlobal.addEventListener('click', showWelcome);
 
         // --- 模型切换按钮绑定 ---
-        const modelButtons = document.querySelectorAll('.model-btn');
         modelButtons.forEach(btn => {
             btn.addEventListener('click', () => {
                 const path = btn.dataset.model;
@@ -533,7 +764,6 @@
             controls.update();
             renderer.render(scene, camera);
         }
-
         animate();
 
         // --- 窗口自适应 ---
@@ -542,57 +772,161 @@
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
-
-
     </script>
-<<script>
-(function() {
-    // 等待页面完全加载
-    window.addEventListener('load', function() {
-        // 获取所有带有 data-model 属性的按钮
-        var btns = document.querySelectorAll('[data-model]');
-        for (var i = 0; i < btns.length; i++) {
-            var btn = btns[i];
-            // 保存原有的点击事件（如果有）
-            var oldClick = btn.onclick;
-            // 添加新的点击事件（不会覆盖原有的）
-            btn.addEventListener('click', function(e) {
-                var path = this.getAttribute('data-model');
-                // 弹窗内容
-                var title = '', text = '';
-                if (path === 'wind.glb') {
-                    title = '风力发电';
-                    text = '三叶片设计，将风能转化为电能。';
-                } else if (path === 'platform.glb') {
-                    title = '海洋平台';
-                    text = '主要结构负载';
-                } else if (path === 'water.glb') {
-                    title = '水力发电';
-                    text = '利用波浪起伏发电';
+
+    <!-- 星空特效（背景层，不干扰点击） -->
+    <script>
+        function createStarfield() {
+            const canvas = document.createElement('canvas');
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '0';  // 在Three.js画布(z-index:10)下方
+            document.body.appendChild(canvas);
+
+            const stars = [];
+            const STAR_COUNT = 200;
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            class Star {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.radius = Math.random() * 2.5 + 1;
+                    this.alpha = Math.random() * 0.5 + 0.3;
+                    this.alphaDelta = (Math.random() * 0.02 + 0.005) * (Math.random() > 0.5 ? 1 : -1);
+                    this.speedX = (Math.random() - 0.5) * 0.2;
+                    this.speedY = (Math.random() - 0.5) * 0.1;
                 }
-                if (title) {
-                    // 创建或显示弹窗
-                    showSimpleModal(title, text);
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0) this.x = width;
+                    if (this.x > width) this.x = 0;
+                    if (this.y < 0) this.y = height;
+                    if (this.y > height) this.y = 0;
+                    this.alpha += this.alphaDelta;
+                    if (this.alpha > 0.9) {
+                        this.alpha = 0.9;
+                        this.alphaDelta = -this.alphaDelta;
+                    } else if (this.alpha < 0.2) {
+                        this.alpha = 0.2;
+                        this.alphaDelta = -this.alphaDelta;
+                    }
+                }
+                draw(ctx) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 240, 200, ${this.alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            function initStars() {
+                for (let i = 0; i < STAR_COUNT; i++) {
+                    stars.push(new Star());
+                }
+            }
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+
+            function animate() {
+                if (!canvas.isConnected) return;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, width, height);
+                for (let star of stars) {
+                    star.update();
+                    star.draw(ctx);
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                stars.length = 0;
+                initStars();
+            });
+
+            resizeCanvas();
+            initStars();
+            animate();
+
+            return {
+                destroy: () => {
+                    if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+                }
+            };
+        }
+
+        // 页面加载完成后自动创建星空
+        window.addEventListener('DOMContentLoaded', () => {
+            window.starfield = createStarfield();
+        });
+    </script>
+
+    <!-- 内联弹窗脚本（与模型按钮联动） -->
+    <script>
+        (function() {
+            window.addEventListener('load', function() {
+                var btns = document.querySelectorAll('[data-model]');
+                for (var i = 0; i < btns.length; i++) {
+                    var btn = btns[i];
+                    btn.addEventListener('click', function(e) {
+                        var path = this.getAttribute('data-model');
+                        var title = '',
+                            text = '';
+                        if (path === 'wind.glb') {
+                            title = '风力发电';
+                            text = '三叶片设计，将风能转化为电能。';
+                        } else if (path === 'platform.glb') {
+                            title = '海洋平台';
+                            text = '主要结构负载，支撑整个发电系统。';
+                        } else if (path === 'water.glb') {
+                            title = '水力发电';
+                            text = '利用波浪起伏驱动发电装置。';
+                        }
+                        if (title) {
+                            showSimpleModal(title, text);
+                        }
+                    });
                 }
             });
-        }
-    });
 
-    // 弹窗函数（自动创建，不会冲突）
-    function showSimpleModal(title, text) {
-        var modal = document.getElementById('safeModal');
-        if (!modal) {
-            modal = document.createElement('div');
-            modal.id = 'safeModal';
-            modal.style.cssText = 'display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100000; justify-content:center; align-items:center;';
-            modal.innerHTML = '<div style="background:white; padding:20px; border-radius:10px; width:300px; text-align:center;"><h3 id="safeModalTitle"></h3><p id="safeModalText"></p><button onclick="document.getElementById(\'safeModal\').style.display=\'none\'">关闭</button></div>';
-            document.body.appendChild(modal);
-        }
-        document.getElementById('safeModalTitle').innerText = title;
-        document.getElementById('safeModalText').innerText = text;
-        modal.style.display = 'flex';
-    }
-})();
-</script>
+            function showSimpleModal(title, text) {
+                var modal = document.getElementById('safeModal');
+                if (!modal) {
+                    modal = document.createElement('div');
+                    modal.id = 'safeModal';
+                    modal.style.cssText =
+                        'display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100000; justify-content:center; align-items:center;';
+                    modal.innerHTML =
+                        '<div style="background:white; padding:20px; border-radius:10px; width:300px; text-align:center;"><h3 id="safeModalTitle"></h3><p id="safeModalText"></p><button onclick="document.getElementById(\'safeModal\').style.display=\'none\'">关闭</button></div>';
+                    document.body.appendChild(modal);
+                }
+                document.getElementById('safeModalTitle').innerText = title;
+                document.getElementById('safeModalText').innerText = text;
+                modal.style.display = 'flex';
+            }
+
+            var closeBtn = document.getElementById('safeModalClose');
+            var closeBtn2 = document.getElementById('safeModalBtn');
+            var modal = document.getElementById('safeModal');
+            if (closeBtn && modal) {
+                closeBtn.addEventListener('click', function() { modal.style.display = 'none'; });
+            }
+            if (closeBtn2 && modal) {
+                closeBtn2.addEventListener('click', function() { modal.style.display = 'none'; });
+            }
+        })();
+    </script>
 </body>
 </html>
